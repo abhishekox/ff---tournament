@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Fire Ultimate Showdown | Custom Room Tournament</title>
+<meta name="description" content="Free Fire custom room tournament. Entry fee only ₹30. Win up to ₹500. Register now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0f;--panel:rgba(255,255,255,.04);--line:rgba(255,255,255,.1);--fire:#ff5500;--gold:#ffd700;--cyan:#00f0ff;--text:#e8eaf2;--muted:#9aa0b4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Orbitron',sans-serif;line-height:1.15}
+.rj{font-family:'Rajdhani',sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+.grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(0,240,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);animation:drift 14s linear infinite}
+@keyframes drift{to{background-position:0 48px,48px 0}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.title{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:800;text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 40px}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;text-align:center;padding:90px 0 60px;position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:38%;width:min(720px,95vw);height:min(720px,95vw);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,85,0,.28),transparent 65%);z-index:-1;animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:translate(-50%,-50%) scale(1.08)}}
+.badge{display:inline-block;padding:8px 18px;border-radius:999px;border:1px solid var(--fire);background:rgba(255,85,0,.12);color:#ffb08a;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.12em;font-size:clamp(.8rem,2.6vw,1rem);box-shadow:0 0 22px rgba(255,85,0,.35)}
+.hero h1{font-size:clamp(2.2rem,9vw,5.4rem);font-weight:900;margin:22px 0 28px;text-transform:uppercase;background:linear-gradient(180deg,#fff 10%,var(--gold) 55%,var(--fire));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,85,0,.45))}
+.fee{display:inline-flex;align-items:center;gap:12px;padding:14px 30px;border-radius:14px;font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(1rem,4.2vw,1.7rem);color:#1a1000;background:linear-gradient(135deg,var(--gold),#ffae00);box-shadow:0 0 0 3px rgba(255,215,0,.25),0 0 40px rgba(255,215,0,.55);animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,215,0,.15),0 0 64px rgba(255,215,0,.8)}}
+.cta{display:inline-block;margin-top:34px;padding:17px 46px;border-radius:12px;text-decoration:none;font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,var(--fire),#ff2a00);box-shadow:0 0 30px rgba(255,85,0,.6);transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 50px rgba(255,85,0,.9)}
+.hero-note{margin-top:22px;color:var(--muted);font-size:.9rem}
+
+/* PRIZES */
+.prizes{display:grid;gap:24px;grid-template-columns:1fr}
+.card{padding:30px 26px;position:relative;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 0 34px rgba(0,240,255,.25)}
+.card.mega{border-color:rgba(255,215,0,.4)}
+.card.mega:hover{border-color:var(--gold);box-shadow:0 0 38px rgba(255,215,0,.3)}
+.tag{display:inline-block;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.9rem;padding:3px 12px;border-radius:6px;background:rgba(0,240,255,.12);color:var(--cyan);margin-bottom:12px}
+.mega .tag{background:rgba(255,215,0,.14);color:var(--gold)}
+.card h3{font-size:1.25rem;margin-bottom:20px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1.3rem}
+.row b{font-family:'Orbitron',sans-serif;font-size:1.2rem;color:var(--gold)}
+
+/* STEPS */
+.steps{display:grid;gap:20px;grid-template-columns:1fr;counter-reset:s}
+.step{padding:26px 22px;counter-increment:s;position:relative;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-5px);box-shadow:0 0 30px rgba(255,85,0,.25)}
+.step::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-bottom:14px;font-family:'Orbitron',sans-serif;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--fire),var(--gold));box-shadow:0 0 18px rgba(255,85,0,.6)}
+.step h3{font-size:1.05rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.93rem}
+.rules{margin:30px auto 0;max-width:720px;padding:18px 22px;text-align:center;border:1px dashed var(--fire);background:rgba(255,85,0,.08);border-radius:14px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.15rem;color:#ffc9ad}
+
+/* REGISTER */
+.reg{display:grid;gap:24px;grid-template-columns:1fr;padding:22px}
+.zone{padding:24px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.zone h3{font-size:1.05rem;margin-bottom:16px;color:var(--cyan);text-align:center}
+.qr{display:block;width:min(240px,100%);aspect-ratio:1;object-fit:contain;margin:0 auto 14px;padding:10px;background:#fff;border-radius:14px;box-shadow:0 0 30px rgba(0,240,255,.35)}
+.pay-label{text-align:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.15rem;margin-bottom:16px}
+.upi{display:flex;gap:10px;align-items:center;padding:10px 10px 10px 16px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.upi code{flex:1;font-size:1rem;color:var(--gold);overflow-wrap:anywhere}
+.upi button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;color:#001417;background:var(--cyan);transition:transform .15s,background .2s}
+.upi button:hover{transform:scale(1.05)}
+.upi button.ok{background:#3dff8b}
+.reg>*{min-width:0}
+.formbox{border-radius:12px;overflow:hidden;background:#fff}
+.formbox iframe{width:100%;height:1500px;border:0;display:block}
+.formlink{margin-top:12px;text-align:center;font-size:.85rem}.formlink a{color:var(--cyan)}
+.ph{min-height:520px;display:grid;place-items:center;text-align:center;padding:24px;color:#cfd3e6;background:repeating-linear-gradient(45deg,#12141d,#12141d 14px,#161926 14px,#161926 28px)}
+.ph strong{display:block;font-family:'Orbitron',sans-serif;font-size:1.1rem;color:var(--cyan);margin-bottom:8px}
+.pay-note{margin-top:14px;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:44px 0 36px;text-align:center;background:rgba(0,0,0,.4)}
+.tg{display:inline-block;margin:6px 0 22px;padding:13px 30px;border-radius:10px;text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;border:1px solid var(--cyan);color:var(--cyan);transition:background .2s,color .2s,box-shadow .2s}
+.tg:hover{background:var(--cyan);color:#001417;box-shadow:0 0 28px rgba(0,240,255,.6)}
+.disc{max-width:760px;margin:0 auto;color:var(--muted);font-size:.8rem}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:759px){
+ .wrap{padding:0 10px}
+ .reg{padding:10px;gap:16px}
+ .zone{padding:16px}
+ .zone.formz{padding:6px}
+ .zone.formz h3{margin:10px 0}
+}
+@media(min-width:760px){
+ .prizes{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .reg{grid-template-columns:.85fr 1.15fr;padding:30px}
+ .formbox iframe{height:1150px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grid" aria-hidden="true"></div>
+
+<!-- HERO -->
+<header class="hero">
+ <div class="wrap">
+  <span class="badge">🔥 OFFICIAL CUSTOM ROOM TOURNAMENT</span>
+  <h1>Free Fire<br>Ultimate Showdown</h1>
+  <div class="fee">ENTRY FEE: ONLY ₹30</div><br>
+  <a class="cta" href="#register">REGISTER NOW</a>
+  <p class="hero-note">Win up to ₹500 &middot; Limited slots per lobby</p>
+ </div>
+</header>
+
+<!-- PRIZES -->
+<section id="prizes">
+ <div class="wrap">
+  <h2 class="title rv">PRIZE POOL</h2>
+  <p class="sub rv">Two lobbies. Pick your mode and fight for the top spots.</p>
+  <div class="prizes">
+   <article class="card glass mega rv">
+    <span class="tag">FULL MAP</span>
+    <h3>50 Players Mega Lobby</h3>
+    <div class="row"><span>🥇 1st Winner</span><b>₹500</b></div>
+    <div class="row"><span>🥈 2nd Winner</span><b>₹300</b></div>
+    <div class="row"><span>🥉 3rd Winner</span><b>₹100</b></div>
+   </article>
+   <article class="card glass rv">
+    <span class="tag">MINI LOBBY</span>
+    <h3>20 Players Clash</h3>
+    <div class="row"><span>🥇 1st Winner</span><b>₹300</b></div>
+    <div class="row"><span>🥈 2nd Winner</span><b>₹150</b></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+ <div class="wrap">
+  <h2 class="title rv">HOW IT WORKS</h2>
+  <p class="sub rv">Three quick steps from payment to Room ID.</p>
+  <div class="steps">
+   <div class="step glass rv"><h3>Pay the entry fee</h3><p>Scan the Google Pay QR code below and pay ₹30 Entry Fee.</p></div>
+   <div class="step glass rv"><h3>Fill the registration form</h3><p>Enter your Name, Free Fire UID, Telegram Username and 12-digit UTR/Transaction ID.</p></div>
+   <div class="step glass rv"><h3>Join the Telegram channel</h3><p>After you submit the form, you get the Private Telegram Channel link. Room ID &amp; Password are pinned there before the match.</p></div>
+  </div>
+  <div class="rules rv">⚠️ No Hacks, No Emulators, No Teaming. Strictly Mobile Players Only.</div>
+ </div>
+</section>
+
+<!-- PAYMENT + REGISTRATION -->
+<section id="register">
+ <div class="wrap">
+  <h2 class="title rv">PAY &amp; REGISTER</h2>
+  <p class="sub rv">Pay first, then submit the form with your transaction ID.</p>
+  <div class="reg glass rv">
+
+   <!-- LEFT / TOP: PAYMENT ZONE -->
+   <div class="zone">
+    <h3>STEP 1: PAYMENT</h3>
+    <img class="qr" src="qr.jpg" alt="GPay QR Code">
+    <p class="pay-label">Scan &amp; Pay ₹30 via GPay / PhonePe / Paytm</p>
+    <div class="upi">
+     <code id="upiId">7355919427@nyes</code>
+     <button id="copyBtn" type="button">Copy UPI ID</button>
+    </div>
+    <p class="pay-note">Save your 12-digit UTR / Transaction ID after payment. You need it in the form.</p>
+   </div>
+
+   <!-- RIGHT / BOTTOM: REGISTRATION FORM ZONE -->
+   <div class="zone formz">
+    <h3>STEP 2: REGISTRATION FORM</h3>
+    <div class="formbox">
+
+     <!-- ================================================================= -->
+     <!-- YAHAN APNA GOOGLE FORM KA EMBED IFRAME CODE PASTE KAREIN (STEP-BY-STEP) -->
+     <!-- ================================================================= -->
+     <!-- STEP 1: Google Form kholein > upar "Send" button dabayein.            -->
+     <!-- STEP 2: "&lt;&gt;" (Embed HTML) tab select karein.                     -->
+     <!-- STEP 3: Width "100%" aur Height "700" kar dein, phir "Copy" dabayein. -->
+     <!-- STEP 4: Neeche wale DUMMY "ph" box (poora <div class="ph">...</div>)  -->
+     <!--         ko DELETE karke apna copy kiya hua <iframe ...> yahan paste    -->
+     <!--         karein. Bas! Baaki styling apne aap ho jayegi.                 -->
+     <!-- Example:                                                              -->
+     <!-- <iframe src="https://docs.google.com/forms/d/e/XXXX/viewform?embedded=true" loading="lazy">Loading…</iframe> -->
+     <!-- ================================================================= -->
+
+     <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe3A4OVcLa6lElmwqQdLFmdjy2WydKAjyiB3O1BHZynRg-MTw/viewform?embedded=true" title="Registration Form" loading="lazy" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+
+
+     <!-- ================================================================= -->
+     <!-- GOOGLE FORM IFRAME PASTE KARNE KI JAGAH YAHAN KHATAM HOTI HAI       -->
+     <!-- ================================================================= -->
+
+    </div>
+    <p class="formlink"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe3A4OVcLa6lElmwqQdLFmdjy2WydKAjyiB3O1BHZynRg-MTw/viewform" target="_blank" rel="noopener">Form load nahi ho raha? Yahan tap karke naye tab me kholein</a></p>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="wrap">
+  <!-- YAHAN APNA PUBLIC TELEGRAM CHANNEL LINK DAALEIN -->
+  <a class="tg" href="https://t.me/your_public_channel" target="_blank" rel="noopener">📢 Join Public Telegram Channel for Updates</a>
+  <p class="disc">Disclaimer: This is an independent community tournament and is not affiliated with, endorsed by or sponsored by Garena or Free Fire. Free Fire is a trademark of Garena International. Entry fees are non-refundable once the Room ID is shared. Players must be 18+ or have parental consent. Violation of rules leads to disqualification without refund.</p>
+  <p class="disc" style="margin-top:12px">&copy; 2026 Free Fire Ultimate Showdown. All rights reserved.</p>
+ </div>
+</footer>
+
+<script>
+// Scroll reveal
+(function(){
+ var els=document.querySelectorAll('.rv');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+ els.forEach(function(e,i){e.style.transitionDelay=(i%3)*90+'ms';io.observe(e)});
+})();
+
+// Copy UPI ID
+(function(){
+ var btn=document.getElementById('copyBtn'),txt=document.getElementById('upiId');
+ function done(){btn.textContent='Copied!';btn.classList.add('ok');setTimeout(function(){btn.textContent='Copy UPI ID';btn.classList.remove('ok')},2000)}
+ function fallback(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+ btn.addEventListener('click',function(){
+  var t=txt.textContent.trim();
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fallback(t)})}else{fallback(t)}
+ });
+})();
+
+// Ember particles
+(function(){
+ var c=document.getElementById('bg'),x=c.getContext('2d'),w,h,p=[],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function size(){w=c.width=innerWidth;h=c.height=innerHeight}
+ function mk(init){return{x:Math.random()*w,y:init?Math.random()*h:h+10,r:Math.random()*2+.6,v:Math.random()*.6+.25,d:Math.random()*1.2-.6,c:Math.random()<.7?'255,85,0':(Math.random()<.5?'255,215,0':'0,240,255')}}
+ function init(){size();p=[];var n=Math.min(70,Math.floor(w/18));for(var i=0;i<n;i++)p.push(mk(true))}
+ function draw(){
+  x.clearRect(0,0,w,h);
+  p.forEach(function(q,i){
+   q.y-=q.v;q.x+=Math.sin(q.y/40)*.3+q.d*.2;
+   if(q.y<-10)p[i]=mk(false);
+   x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);
+   x.fillStyle='rgba('+q.c+','+(.25+q.r/4)+')';x.shadowColor='rgb('+q.c+')';x.shadowBlur=10;x.fill();
+  });
+  if(!reduce)requestAnimationFrame(draw);
+ }
+ addEventListener('resize',init);init();draw();
+})();
+</script>
+</body>
+</html>
